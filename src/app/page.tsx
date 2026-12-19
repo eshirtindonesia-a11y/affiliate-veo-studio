@@ -52,7 +52,7 @@ export default function HomePage() {
     motionAction: defaultPreset.motionAction,
     aspectRatio: "9:16",
     promptType: "BOTH",
-    geminiModel: "gemini-2.5-flash",
+    geminiModel: "gemini-3-flash-preview",
   });
 
   const [isRunning, setIsRunning] = useState(false);
@@ -560,6 +560,15 @@ export default function HomePage() {
                   }
                   className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs text-zinc-200 focus:border-emerald-500 focus:outline-none"
                 >
+                  <option value="gemini-3-flash-preview">
+                    gemini-3-flash-preview (Default)
+                  </option>
+                  <option value="gemini-3-pro-preview">
+                    gemini-3-pro-preview
+                  </option>
+                  <option value="gemini-3.1-pro-preview">
+                    gemini-3.1-pro-preview
+                  </option>
                   <option value="gemini-2.5-flash">gemini-2.5-flash</option>
                   <option value="gemini-2.5-pro">gemini-2.5-pro</option>
                 </select>

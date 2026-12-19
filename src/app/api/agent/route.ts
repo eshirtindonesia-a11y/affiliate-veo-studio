@@ -44,7 +44,7 @@ export async function POST(request: Request) {
 
     const ai = createGeminiClient(request);
     const { brief } = body;
-    const model = brief.geminiModel || "gemini-2.5-flash";
+    const model = brief.geminiModel || "gemini-3-flash-preview";
     const wantImage =
       brief.promptType === "IMAGE" || brief.promptType === "BOTH";
     const wantVideo =
