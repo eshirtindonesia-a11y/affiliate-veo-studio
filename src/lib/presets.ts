@@ -1,5 +1,21 @@
 import { ScenePreset } from "./types";
 
+export const MODEL_GENDER_OPTIONS = [
+  "Wanita Indonesia",
+  "Pria Indonesia",
+  "Fokus Tangan / Netral",
+] as const;
+
+export const CLOTHING_TYPE_OPTIONS = [
+  "Dress Wanita Muslim Berenda Putih Lengan Panjang",
+  "Kemeja Berenda Putih Lengan Panjang & Rok Panjang",
+  "Kemeja Berenda Putih Lengan Panjang & Celana Panjang",
+  "Tunik / Blouse Muslimah Casual & Celana/Rok Panjang",
+  "Kemeja Kasual Lengan Panjang & Celana Panjang",
+  "Cardigan / Outer Rajut Minimalis",
+  "Kaos / Polo Rapi Casual",
+] as const;
+
 export const SCENE_PRESETS: ScenePreset[] = [
   {
     id: "innova-car-pov",

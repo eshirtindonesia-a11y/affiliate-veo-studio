@@ -6,6 +6,8 @@ export interface BriefInput {
   productName: string;
   productNotes: string;
   customHookOverlay: string;
+  modelGender: string;
+  clothingType: string;
   visualStyle: string;
   backgroundSetting: string;
   handAndModel: string;

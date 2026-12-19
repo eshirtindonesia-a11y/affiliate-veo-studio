@@ -15,7 +15,11 @@ import {
   VolumeX,
   Clock,
 } from "lucide-react";
-import { SCENE_PRESETS } from "@/lib/presets";
+import {
+  CLOTHING_TYPE_OPTIONS,
+  MODEL_GENDER_OPTIONS,
+  SCENE_PRESETS,
+} from "@/lib/presets";
 import {
   AgentResult,
   AspectRatioOption,
@@ -47,6 +51,8 @@ export default function HomePage() {
     productName: "",
     productNotes: "",
     customHookOverlay: "",
+    modelGender: MODEL_GENDER_OPTIONS[0],
+    clothingType: CLOTHING_TYPE_OPTIONS[0],
     visualStyle: defaultPreset.visualStyle,
     backgroundSetting: defaultPreset.backgroundSetting,
     handAndModel: defaultPreset.handAndModel,
@@ -444,8 +450,49 @@ export default function HomePage() {
               </div>
             </div>
 
+            {/* Gender Model & Jenis Pakaian Dropdowns */}
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block text-xs font-medium text-zinc-300">
+                  Gender Model
+                </label>
+                <select
+                  value={brief.modelGender}
+                  onChange={(e) =>
+                    setBrief({ ...brief, modelGender: e.target.value })
+                  }
+                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                >
+                  {MODEL_GENDER_OPTIONS.map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-medium text-zinc-300">
+                  Jenis Pakaian
+                </label>
+                <select
+                  value={brief.clothingType}
+                  onChange={(e) =>
+                    setBrief({ ...brief, clothingType: e.target.value })
+                  }
+                  className="w-full rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs text-zinc-100 focus:border-emerald-500 focus:outline-none"
+                >
+                  {CLOTHING_TYPE_OPTIONS.map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
             {/* Detailed Prompt Parameters */}
-            <div className="mt-5 space-y-3.5">
+            <div className="mt-4 space-y-3.5">
               <div>
                 <label className="mb-1 block text-xs font-medium text-zinc-300">
                   Style Visual
