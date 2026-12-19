@@ -11,6 +11,26 @@ interface AgentRequestBody {
   brief: BriefInput;
 }
 
+const promptOptionSchema = {
+  type: Type.OBJECT,
+  properties: {
+    title: { type: Type.STRING },
+    styleTag: { type: Type.STRING },
+    promptText: { type: Type.STRING },
+    negativePrompt: { type: Type.STRING },
+    indonesianSummary: { type: Type.STRING },
+    technicalNotes: { type: Type.STRING },
+  },
+  required: [
+    "title",
+    "styleTag",
+    "promptText",
+    "negativePrompt",
+    "indonesianSummary",
+    "technicalNotes",
+  ],
+};
+
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as AgentRequestBody;
@@ -25,29 +45,45 @@ export async function POST(request: Request) {
     const ai = createGeminiClient(request);
     const { brief } = body;
     const model = brief.geminiModel || "gemini-2.5-flash";
+    const wantImage =
+      brief.promptType === "IMAGE" || brief.promptType === "BOTH";
+    const wantVideo =
+      brief.promptType === "VIDEO_10S" || brief.promptType === "BOTH";
 
-    const systemInstruction = `You are a world-class AI Creative Director, Prompt Architect for Google Veo, and TikTok Affiliate Strategist specializing in hyper-realistic Indonesian UGC (User-Generated Content) product videos.
+    const systemInstruction = `You are a world-class AI Creative Director and Prompt Architect specializing in hyper-realistic Indonesian TikTok Affiliate product content.
+IMPORTANT: You ONLY generate text prompts. Do NOT generate images or videos.
 
-Your job is to run a 3-stage internal agent workflow on the uploaded product photo + user brief:
-1. [Vision Analyzer]: Inspect the uploaded product photo in extreme detail—exact product category, packaging geometry, material finish (matte, glossy, glass, plastic), colors, typography/label text, and realistic scale relative to a human hand.
-2. [Veo Master Prompt Architect]: Write ONE cohesive, ultra-realistic English Master Prompt optimized for Google Veo (image-to-video / text-to-video).
-   - MUST preserve the exact appearance, colors, shape, and label details of the uploaded product.
-   - MUST faithfully translate and elevate every user detail: visual style, exact background/location (e.g. Indonesian residential neighborhood outside a black-interior Toyota Innova front-left passenger seat), exact hand/model appearance (e.g. Indonesian woman's hand with manicured nail art, white lace shirt sleeve, thin gold bracelet), camera physics (handheld smartphone 9:16 vertical, subtle natural micro-shake, authentic iPhone HDR daylight, realistic skin pores, fabric weave, natural reflections on car glass/product), and smooth realistic motion.
-   - Avoid buzzwords like "8k octane render" or "3d cgi"; instead use real-world cinematography and smartphone UGC realism cues so the output looks indistinguishable from real footage shot on an iPhone in Indonesia.
-3. [TikTok Affiliate Strategist]: Write 3 high-converting TikTok Affiliate video script variations in natural, conversational Indonesian (Bahasa Indonesia sehari-hari ala kreator TikTok lokal yang jujur dan persuasif, bukan bahasa kaku iklan TV), complete with 3-second scroll-stopping Hooks, Problem/Demo Body, CTA Keranjang Kuning, and On-Screen Text cues.`;
+Your workflow has 3 specialized agents:
+1. [Vision Analyzer]: Inspect the uploaded product photo in extreme detail—exact product category, packaging shape, material finish (matte, glossy, glass, plastic), colors, visible label text, and realistic scale relative to a human hand.
+2. [Image Prompt Architect] (${wantImage ? "ACTIVE - generate 3 distinct prompt options" : "INACTIVE - return empty array []"}):
+   - Write 3 distinct, ultra-realistic English Image Generation Prompts (for Imagen / Nano Banana / Flux / Midjourney) in ${brief.aspectRatio} aspect ratio.
+   - Each option must offer a different realistic framing/angle (e.g., Option 1: Natural Handheld POV, Option 2: Close-Up Detail & Texture, Option 3: Aesthetic Lifestyle Composition).
+   - Must preserve the exact appearance, colors, shape, and label of the uploaded product.
+   - Must include authentic Indonesian setting details, realistic skin texture, natural daylight, smartphone/DSLR photography cues, and zero CGI/plastic look.
+3. [10-Second No-Dialogue Video Prompt Architect] (${wantVideo ? "ACTIVE - generate 3 distinct prompt options" : "INACTIVE - return empty array []"}):
+   - Write 3 distinct, ultra-realistic English Video Generation Prompts (for Google Veo / Flow / Kling / Sora) strictly designed for a **10-second duration** and **NO DIALOGUE / NO SPEAKING** (silent visual storytelling with natural ambient sound only; zero talking, zero lip-sync, zero voiceover).
+   - Each prompt MUST clearly describe smooth, realistic motion across a 10-second timeline (e.g., 0-3s establishing/holding, 3-7s gentle product rotation/showcase, 7-10s close-up hero hold) in ${brief.aspectRatio} vertical/horizontal framing.
+   - Each option must offer a different realistic camera & hand motion style (e.g., Option 1: Smooth Handheld Review Motion, Option 2: Slow Cinematic Push-In & Rotation, Option 3: Natural POV Unboxing/Showcase).
+   - Explicitly include "10-second video, no dialogue, no talking, no speech, natural ambient sound only" in the promptText and reinforce "talking, speaking, dialogue, mouth movement, subtitles, watermark, CGI" in negativePrompt.`;
 
-    const userPrompt = `Analisis foto produk ini dan buat output lengkap sesuai brief berikut:
+    const userPrompt = `Analisis foto produk ini dan buat pilihan prompt realistis sesuai brief berikut:
 
-- Nama Produk (opsional dari user): ${brief.productName || "(deteksi otomatis dari foto)"}
+- Nama Produk (opsional): ${brief.productName || "(deteksi otomatis dari foto)"}
 - Catatan Produk / Keunggulan: ${brief.productNotes || "(deteksi otomatis dari foto)"}
 - Style Visual: ${brief.visualStyle}
 - Tempat / Background: ${brief.backgroundSetting}
 - Tampilan Tangan / Model: ${brief.handAndModel}
-- Aksi / Gerakan Produk: ${brief.motionAction}
-- Rasio Video: ${brief.aspectRatio}
-- Mode Output: ${brief.outputMode === "MASTER_PROMPT_ONLY" ? "HANYA TEKS MASTER PROMPT (siap copy ke Veo/Flow/Whisk, JANGAN generate gambar)" : "Master Prompt + Render Video Google Veo"}
+- Aksi / Gerakan Produk (untuk video 10 detik): ${brief.motionAction}
+- Rasio: ${brief.aspectRatio}
+- Jenis Prompt yang Diminta: ${
+      brief.promptType === "BOTH"
+        ? "Keduanya (3 pilihan Prompt Gambar + 3 pilihan Prompt Video 10 Detik Tanpa Dialog)"
+        : brief.promptType === "IMAGE"
+          ? "Hanya Prompt Gambar (3 pilihan)"
+          : "Hanya Prompt Video 10 Detik Tanpa Dialog (3 pilihan)"
+    }
 
-Pastikan Master Prompt sangat detail, realistis, sinematik namun tetap autentik seperti rekaman smartphone kreator TikTok Indonesia, dan mempertahankan bentuk serta label produk asli dari foto.`;
+PERINTAH OUTPUT: JANGAN GENERATE FOTO ATAU VIDEO. HANYA BUAT TEKS MASTER PROMPT dengan bahasa Inggris yang sangat detail dan siap copy-paste, serta ringkasan Bahasa Indonesia di setiap pilihan.`;
 
     const response = await ai.models.generateContent({
       model,
@@ -67,7 +103,7 @@ Pastikan Master Prompt sangat detail, realistis, sinematik namun tetap autentik 
       ],
       config: {
         systemInstruction,
-        temperature: 0.7,
+        temperature: 0.75,
         responseMimeType: "application/json",
         responseSchema: {
           type: Type.OBJECT,
@@ -92,51 +128,16 @@ Pastikan Master Prompt sangat detail, realistis, sinematik namun tetap autentik 
                 "keySellingPoints",
               ],
             },
-            masterPrompt: { type: Type.STRING },
-            masterPromptIndonesianSummary: { type: Type.STRING },
-            negativePrompt: { type: Type.STRING },
-            cameraAndLightingNotes: { type: Type.STRING },
-            tiktokScripts: {
+            imagePrompts: {
               type: Type.ARRAY,
-              items: {
-                type: Type.OBJECT,
-                properties: {
-                  angle: { type: Type.STRING },
-                  hook: { type: Type.STRING },
-                  body: { type: Type.STRING },
-                  cta: { type: Type.STRING },
-                  onScreenText: {
-                    type: Type.ARRAY,
-                    items: { type: Type.STRING },
-                  },
-                  estimatedDuration: { type: Type.STRING },
-                },
-                required: [
-                  "angle",
-                  "hook",
-                  "body",
-                  "cta",
-                  "onScreenText",
-                  "estimatedDuration",
-                ],
-              },
+              items: promptOptionSchema,
             },
-            hashtags: {
+            video10sPrompts: {
               type: Type.ARRAY,
-              items: { type: Type.STRING },
+              items: promptOptionSchema,
             },
-            caption: { type: Type.STRING },
           },
-          required: [
-            "productAnalysis",
-            "masterPrompt",
-            "masterPromptIndonesianSummary",
-            "negativePrompt",
-            "cameraAndLightingNotes",
-            "tiktokScripts",
-            "hashtags",
-            "caption",
-          ],
+          required: ["productAnalysis", "imagePrompts", "video10sPrompts"],
         },
       },
     });

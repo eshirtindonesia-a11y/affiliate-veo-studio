@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AffiliateVeo Studio — AI Realistic TikTok Video Agent",
+  title: "AffiliatePrompt Studio — AI Prompt Generator Gambar & Video 10s",
   description:
-    "Agen AI untuk membuat Master Prompt realistis, skrip affiliate TikTok, dan video 9:16 menggunakan Google Gemini & Veo.",
+    "Agen AI untuk membuat pilihan Master Prompt gambar realistis dan video 10 detik tanpa dialog untuk konten affiliate TikTok.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -35,7 +35,7 @@ export function ApiKeyModal({
                 Pengaturan Google AI API Key
               </h2>
               <p className="text-xs text-zinc-400">
-                Untuk Gemini Vision, Prompt Agent & Google Veo
+                Untuk Gemini Vision & Master Prompt Agent
               </p>
             </div>
           </div>

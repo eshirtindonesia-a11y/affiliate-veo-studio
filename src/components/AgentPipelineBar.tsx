@@ -1,38 +1,34 @@
 "use client";
 
-import { CheckCircle2, Loader2, Circle, Film, Eye, Sparkles, MessageSquareText } from "lucide-react";
+import { CheckCircle2, Loader2, Circle, Eye, Image as ImageIcon, Film } from "lucide-react";
 
 export type StepState = "idle" | "running" | "done" | "skipped" | "error";
 
 interface AgentPipelineBarProps {
   visionState: StepState;
-  promptState: StepState;
-  scriptState: StepState;
-  veoState: StepState;
+  imagePromptState: StepState;
+  videoPromptState: StepState;
 }
 
 const STEPS = [
   { key: "vision", label: "Vision Analyzer", icon: Eye },
-  { key: "prompt", label: "Master Prompt", icon: Sparkles },
-  { key: "script", label: "Skrip TikTok", icon: MessageSquareText },
-  { key: "veo", label: "Veo Render", icon: Film },
+  { key: "imagePrompt", label: "Prompt Gambar", icon: ImageIcon },
+  { key: "videoPrompt", label: "Prompt Video 10s (Tanpa Dialog)", icon: Film },
 ] as const;
 
 export function AgentPipelineBar({
   visionState,
-  promptState,
-  scriptState,
-  veoState,
+  imagePromptState,
+  videoPromptState,
 }: AgentPipelineBarProps) {
   const states: Record<string, StepState> = {
     vision: visionState,
-    prompt: promptState,
-    script: scriptState,
-    veo: veoState,
+    imagePrompt: imagePromptState,
+    videoPrompt: videoPromptState,
   };
 
   return (
-    <div className="grid grid-cols-2 gap-2 rounded-2xl border border-zinc-800/90 bg-zinc-950/80 p-3 sm:grid-cols-4">
+    <div className="grid grid-cols-1 gap-2 rounded-2xl border border-zinc-800/90 bg-zinc-950/80 p-3 sm:grid-cols-3">
       {STEPS.map((step) => {
         const state = states[step.key];
         const Icon = step.icon;
@@ -64,8 +60,8 @@ export function AgentPipelineBar({
               <div className="text-[10px] opacity-75">
                 {state === "idle" && "Menunggu"}
                 {state === "running" && "Memproses..."}
-                {state === "done" && "Selesai"}
-                {state === "skipped" && "Mode Teks"}
+                {state === "done" && "3 Pilihan Siap"}
+                {state === "skipped" && "Tidak Dipilih"}
                 {state === "error" && "Gagal"}
               </div>
             </div>

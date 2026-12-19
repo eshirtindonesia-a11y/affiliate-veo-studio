@@ -1,4 +1,4 @@
-export type OutputMode = "MASTER_PROMPT_ONLY" | "GENERATE_VEO_VIDEO";
+export type PromptTypeSelection = "BOTH" | "IMAGE" | "VIDEO_10S";
 
 export type AspectRatioOption = "9:16" | "16:9";
 
@@ -10,10 +10,8 @@ export interface BriefInput {
   handAndModel: string;
   motionAction: string;
   aspectRatio: AspectRatioOption;
-  outputMode: OutputMode;
+  promptType: PromptTypeSelection;
   geminiModel: string;
-  veoModel: string;
-  useProductImageForVeo: boolean;
 }
 
 export interface ProductAnalysis {
@@ -24,24 +22,19 @@ export interface ProductAnalysis {
   keySellingPoints: string[];
 }
 
-export interface ScriptVariation {
-  angle: string;
-  hook: string;
-  body: string;
-  cta: string;
-  onScreenText: string[];
-  estimatedDuration: string;
+export interface PromptOption {
+  title: string;
+  styleTag: string;
+  promptText: string;
+  negativePrompt: string;
+  indonesianSummary: string;
+  technicalNotes: string;
 }
 
 export interface AgentResult {
   productAnalysis: ProductAnalysis;
-  masterPrompt: string;
-  masterPromptIndonesianSummary: string;
-  negativePrompt: string;
-  cameraAndLightingNotes: string;
-  tiktokScripts: ScriptVariation[];
-  hashtags: string[];
-  caption: string;
+  imagePrompts: PromptOption[];
+  video10sPrompts: PromptOption[];
 }
 
 export interface ScenePreset {
