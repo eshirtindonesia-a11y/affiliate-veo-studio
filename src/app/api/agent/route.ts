@@ -16,6 +16,7 @@ const promptOptionSchema = {
   properties: {
     title: { type: Type.STRING },
     styleTag: { type: Type.STRING },
+    hookTextOverlay: { type: Type.STRING },
     promptText: { type: Type.STRING },
     negativePrompt: { type: Type.STRING },
     indonesianSummary: { type: Type.STRING },
@@ -24,6 +25,7 @@ const promptOptionSchema = {
   required: [
     "title",
     "styleTag",
+    "hookTextOverlay",
     "promptText",
     "negativePrompt",
     "indonesianSummary",
@@ -60,11 +62,13 @@ Your workflow has 3 specialized agents:
    - Each option must offer a different realistic framing/angle (e.g., Option 1: Natural Handheld POV, Option 2: Close-Up Detail & Texture, Option 3: Aesthetic Lifestyle Composition).
    - Must preserve the exact appearance, colors, shape, and label of the uploaded product.
    - Must include authentic Indonesian setting details, realistic skin texture, natural daylight, smartphone/DSLR photography cues, and zero CGI/plastic look.
+   - Leave "hookTextOverlay" as empty string "" for image prompts.
 3. [10-Second No-Dialogue Video Prompt Architect] (${wantVideo ? "ACTIVE - generate 3 distinct prompt options" : "INACTIVE - return empty array []"}):
    - Write 3 distinct, ultra-realistic English Video Generation Prompts (for Google Veo / Flow / Kling / Sora) strictly designed for a **10-second duration** and **NO DIALOGUE / NO SPEAKING** (silent visual storytelling with natural ambient sound only; zero talking, zero lip-sync, zero voiceover).
-   - Each prompt MUST clearly describe smooth, realistic motion across a 10-second timeline (e.g., 0-3s establishing/holding, 3-7s gentle product rotation/showcase, 7-10s close-up hero hold) in ${brief.aspectRatio} vertical/horizontal framing.
+   - MANDATORY OPENING TEXT OVERLAY HOOK: At the beginning of the video (0-3 seconds), each prompt MUST explicitly instruct a clean, bold, scroll-stopping TikTok-style on-screen text overlay in the upper-third safe zone containing a **strong hook in Bahasa Indonesia directly related to the product** (${brief.customHookOverlay ? `use this exact hook: "${brief.customHookOverlay}"` : "auto-create a strong, distinct curiosity/benefit hook in Bahasa Indonesia tailored to the product"}). Put that exact Indonesian hook string in "hookTextOverlay" AND embed it verbatim inside "promptText" (e.g., At 0-3 seconds, a clean modern bold white sans-serif TikTok text overlay with soft black drop-shadow appears cleanly in the upper-third safe zone reading: "<hookTextOverlay>").
+   - Each prompt MUST clearly describe smooth, realistic motion across a 10-second timeline (0-3s opening hook text overlay + establishing hold, 3-7s gentle product rotation/showcase, 7-10s close-up hero hold) in ${brief.aspectRatio} vertical/horizontal framing.
    - Each option must offer a different realistic camera & hand motion style (e.g., Option 1: Smooth Handheld Review Motion, Option 2: Slow Cinematic Push-In & Rotation, Option 3: Natural POV Unboxing/Showcase).
-   - Explicitly include "10-second video, no dialogue, no talking, no speech, natural ambient sound only" in the promptText and reinforce "talking, speaking, dialogue, mouth movement, subtitles, watermark, CGI" in negativePrompt.
+   - Explicitly include "10-second video, no dialogue, no talking, no speech, natural ambient sound only" in the promptText and reinforce "talking, speaking, dialogue, mouth movement, voiceover, messy watermark, CGI" in negativePrompt (do NOT put "text" or "subtitles" in negativePrompt since the opening hook text overlay is intentional).
 4. [TikTok SEO Captions & Hashtags]:
    - Write 3 distinct, SEO-friendly Indonesian TikTok affiliate caption options in "seoCaptions" (each with "angle" and "text").
    - Each caption must be short (1-2 punchy sentences), conversational, naturally include high-intent Indonesian TikTok search keywords relevant to the product (e.g. product category, key benefit, "rekomendasi", "review jujur"), and end with a subtle Keranjang Kuning CTA.

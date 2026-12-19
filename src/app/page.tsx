@@ -46,6 +46,7 @@ export default function HomePage() {
   const [brief, setBrief] = useState<BriefInput>({
     productName: "",
     productNotes: "",
+    customHookOverlay: "",
     visualStyle: defaultPreset.visualStyle,
     backgroundSetting: defaultPreset.backgroundSetting,
     handAndModel: defaultPreset.handAndModel,
@@ -242,6 +243,19 @@ export default function HomePage() {
                 </button>
               </div>
 
+              {isVideo && item.hookTextOverlay && (
+                <div className="mb-3 flex items-center justify-between gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2">
+                  <div className="min-w-0">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-300">
+                      Hook Text Overlay (0–3 Detik)
+                    </span>
+                    <p className="mt-0.5 text-xs font-medium text-amber-100">
+                      &ldquo;{item.hookTextOverlay}&rdquo;
+                    </p>
+                  </div>
+                </div>
+              )}
+
               <div className="rounded-xl border border-zinc-800 bg-zinc-950/90 p-3.5">
                 <p className="whitespace-pre-wrap font-mono text-xs leading-relaxed text-zinc-100">
                   {item.promptText}
@@ -382,6 +396,21 @@ export default function HomePage() {
                   className="w-full rounded-xl border border-zinc-800 bg-zinc-900/70 px-3 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
                 />
               </div>
+            </div>
+
+            <div className="mt-3">
+              <label className="mb-1 block text-xs font-medium text-zinc-400">
+                Hook Text Overlay Awal Video 0–3 Detik (Opsional)
+              </label>
+              <input
+                type="text"
+                value={brief.customHookOverlay}
+                onChange={(e) =>
+                  setBrief({ ...brief, customHookOverlay: e.target.value })
+                }
+                placeholder="Kosongkan agar AI buatkan otomatis hook kuat sesuai produk..."
+                className="w-full rounded-xl border border-zinc-800 bg-zinc-900/70 px-3 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:border-emerald-500 focus:outline-none"
+              />
             </div>
 
             {/* Presets */}

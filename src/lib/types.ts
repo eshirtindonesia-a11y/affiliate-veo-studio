@@ -5,6 +5,7 @@ export type AspectRatioOption = "9:16" | "16:9";
 export interface BriefInput {
   productName: string;
   productNotes: string;
+  customHookOverlay: string;
   visualStyle: string;
   backgroundSetting: string;
   handAndModel: string;
@@ -25,6 +26,7 @@ export interface ProductAnalysis {
 export interface PromptOption {
   title: string;
   styleTag: string;
+  hookTextOverlay: string;
   promptText: string;
   negativePrompt: string;
   indonesianSummary: string;
