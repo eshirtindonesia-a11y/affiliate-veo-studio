@@ -15,5 +15,5 @@ export function resolveApiKey(request?: Request): string {
 
 export function createGeminiClient(request?: Request): GoogleGenAI {
   const apiKey = resolveApiKey(request);
-  return new GoogleGenAI({ apiKey });
+  return new GoogleGenAI({ apiKey, apiVersion: "v1beta" });
 }
