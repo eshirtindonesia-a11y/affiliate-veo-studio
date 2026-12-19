@@ -65,9 +65,11 @@ Your workflow has 3 specialized agents:
    - Each prompt MUST clearly describe smooth, realistic motion across a 10-second timeline (e.g., 0-3s establishing/holding, 3-7s gentle product rotation/showcase, 7-10s close-up hero hold) in ${brief.aspectRatio} vertical/horizontal framing.
    - Each option must offer a different realistic camera & hand motion style (e.g., Option 1: Smooth Handheld Review Motion, Option 2: Slow Cinematic Push-In & Rotation, Option 3: Natural POV Unboxing/Showcase).
    - Explicitly include "10-second video, no dialogue, no talking, no speech, natural ambient sound only" in the promptText and reinforce "talking, speaking, dialogue, mouth movement, subtitles, watermark, CGI" in negativePrompt.
-4. [TikTok Caption & Hashtags]:
-   - Write a short, punchy, natural Indonesian TikTok affiliate caption (1-2 sentences, conversational, with a subtle Keranjang Kuning CTA) in "shortCaption".
-   - Provide EXACTLY 5 relevant TikTok hashtags (starting with #, tailored to the specific product and Indonesian TikTok audience) in "hashtags".`;
+4. [TikTok SEO Captions & Hashtags]:
+   - Write 3 distinct, SEO-friendly Indonesian TikTok affiliate caption options in "seoCaptions" (each with "angle" and "text").
+   - Each caption must be short (1-2 punchy sentences), conversational, naturally include high-intent Indonesian TikTok search keywords relevant to the product (e.g. product category, key benefit, "rekomendasi", "review jujur"), and end with a subtle Keranjang Kuning CTA.
+   - Vary the 3 angles (e.g., "SEO Search & Manfaat", "Problem - Solusi", "Review Jujur / Soft Selling").
+   - Provide EXACTLY 5 relevant TikTok hashtags (starting with #, tailored to the specific product and Indonesian TikTok search) in "hashtags".`;
 
     const userPrompt = `Analisis foto produk ini dan buat pilihan prompt realistis sesuai brief berikut:
 
@@ -131,7 +133,17 @@ PERINTAH OUTPUT: JANGAN GENERATE FOTO ATAU VIDEO. HANYA BUAT TEKS MASTER PROMPT 
                 "keySellingPoints",
               ],
             },
-            shortCaption: { type: Type.STRING },
+            seoCaptions: {
+              type: Type.ARRAY,
+              items: {
+                type: Type.OBJECT,
+                properties: {
+                  angle: { type: Type.STRING },
+                  text: { type: Type.STRING },
+                },
+                required: ["angle", "text"],
+              },
+            },
             hashtags: {
               type: Type.ARRAY,
               items: { type: Type.STRING },
@@ -147,7 +159,7 @@ PERINTAH OUTPUT: JANGAN GENERATE FOTO ATAU VIDEO. HANYA BUAT TEKS MASTER PROMPT 
           },
           required: [
             "productAnalysis",
-            "shortCaption",
+            "seoCaptions",
             "hashtags",
             "imagePrompts",
             "video10sPrompts",

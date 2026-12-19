@@ -31,9 +31,14 @@ export interface PromptOption {
   technicalNotes: string;
 }
 
+export interface CaptionOption {
+  angle: string;
+  text: string;
+}
+
 export interface AgentResult {
   productAnalysis: ProductAnalysis;
-  shortCaption: string;
+  seoCaptions: CaptionOption[];
   hashtags: string[];
   imagePrompts: PromptOption[];
   video10sPrompts: PromptOption[];

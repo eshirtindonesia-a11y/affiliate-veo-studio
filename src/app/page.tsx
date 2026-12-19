@@ -613,37 +613,82 @@ export default function HomePage() {
 
           {agentResult && (
             <div className="rounded-2xl border border-zinc-800/90 bg-zinc-950/70 p-4 shadow-xl">
-              <div className="mb-2 flex items-center justify-between gap-2">
+              <div className="mb-3 flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                  Caption Singkat & 5 Hashtag TikTok
+                  3 Pilihan Caption SEO & 5 Hashtag TikTok
                 </span>
                 <button
                   type="button"
                   onClick={() =>
                     copyText(
-                      "caption-hashtags",
-                      `${agentResult.shortCaption}\n\n${agentResult.hashtags.slice(0, 5).join(" ")}`
+                      "hashtags-only",
+                      agentResult.hashtags
+                        .slice(0, 5)
+                        .map((t) => (t.startsWith("#") ? t : `#${t}`))
+                        .join(" ")
                     )
                   }
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-800 px-2.5 py-1 text-xs font-medium text-zinc-200 hover:bg-zinc-700"
+                  className="inline-flex items-center gap-1 rounded-lg bg-zinc-800 px-2.5 py-1 text-[11px] font-medium text-zinc-200 hover:bg-zinc-700"
                 >
-                  {copiedId === "caption-hashtags" ? (
+                  {copiedId === "hashtags-only" ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-emerald-400" />
-                      Tersalin
+                      <Check className="h-3 w-3 text-emerald-400" />
+                      Hashtag Tersalin
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3.5 w-3.5" />
-                      Salin Caption & Hashtag
+                      <Copy className="h-3 w-3" />
+                      Salin 5 Hashtag
                     </>
                   )}
                 </button>
               </div>
-              <p className="text-xs leading-relaxed text-zinc-200">
-                {agentResult.shortCaption}
-              </p>
-              <div className="mt-2.5 flex flex-wrap gap-1.5">
+
+              <div className="space-y-2">
+                {agentResult.seoCaptions.map((cap, idx) => {
+                  const capId = `seo-cap-${idx}`;
+                  const tagString = agentResult.hashtags
+                    .slice(0, 5)
+                    .map((t) => (t.startsWith("#") ? t : `#${t}`))
+                    .join(" ");
+                  return (
+                    <div
+                      key={idx}
+                      className="flex items-start justify-between gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 p-3"
+                    >
+                      <div className="min-w-0">
+                        <span className="inline-block rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                          Pilihan {idx + 1}: {cap.angle}
+                        </span>
+                        <p className="mt-1.5 text-xs leading-relaxed text-zinc-200">
+                          {cap.text}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          copyText(capId, `${cap.text}\n\n${tagString}`)
+                        }
+                        className="shrink-0 inline-flex items-center gap-1 rounded-lg bg-zinc-800 px-2.5 py-1.5 text-[11px] font-medium text-zinc-200 hover:bg-zinc-700"
+                      >
+                        {copiedId === capId ? (
+                          <>
+                            <Check className="h-3 w-3 text-emerald-400" />
+                            Tersalin
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3 w-3" />
+                            Salin + Tag
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div className="mt-3 flex flex-wrap gap-1.5">
                 {agentResult.hashtags.slice(0, 5).map((tag, idx) => (
                   <span
                     key={idx}
