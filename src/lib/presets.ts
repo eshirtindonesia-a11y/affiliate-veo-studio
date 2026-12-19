@@ -10,7 +10,7 @@ export const SCENE_PRESETS: ScenePreset[] = [
     backgroundSetting:
       "Di dalam mobil Toyota Innova dengan interior hitam, duduk di kursi penumpang sebelah kiri depan, pemandangan di luar jendela mobil adalah komplek perumahan Indonesia di siang hari yang cerah",
     handAndModel:
-      "Tangan wanita Indonesia dengan nail art pink rapi estetik, memakai baju kemeja berenda putih berlengan panjang (long-sleeved white lace shirt) dan gelang emas tipis yang berkilau lembut; dari sudut pandang orang pertama terlihat juga bagian kaki memakai celana panjang kasual rapi (bukan celana pendek/telanjang kaki) serta sepatu/alas kaki di karpet mobil",
+      "Tangan wanita Indonesia dengan nail art pink rapi estetik, memakai dress wanita muslim (gamis/maxi dress) berenda putih berlengan panjang yang sopan (modest long-sleeved white lace Muslimah dress) dan gelang emas tipis yang berkilau lembut; dari sudut pandang orang pertama terlihat juga bagian bawah dress panjang serta sepatu/alas kaki rapi di karpet mobil",
     motionAction:
       "Tangan perlahan mengangkat produk ke arah kamera, memutar sedikit agar label dan tekstur kemasan terlihat jelas, gerakan natural seperti sedang mereview produk di TikTok",
   },
