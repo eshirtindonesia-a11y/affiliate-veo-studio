@@ -64,7 +64,10 @@ Your workflow has 3 specialized agents:
    - Write 3 distinct, ultra-realistic English Video Generation Prompts (for Google Veo / Flow / Kling / Sora) strictly designed for a **10-second duration** and **NO DIALOGUE / NO SPEAKING** (silent visual storytelling with natural ambient sound only; zero talking, zero lip-sync, zero voiceover).
    - Each prompt MUST clearly describe smooth, realistic motion across a 10-second timeline (e.g., 0-3s establishing/holding, 3-7s gentle product rotation/showcase, 7-10s close-up hero hold) in ${brief.aspectRatio} vertical/horizontal framing.
    - Each option must offer a different realistic camera & hand motion style (e.g., Option 1: Smooth Handheld Review Motion, Option 2: Slow Cinematic Push-In & Rotation, Option 3: Natural POV Unboxing/Showcase).
-   - Explicitly include "10-second video, no dialogue, no talking, no speech, natural ambient sound only" in the promptText and reinforce "talking, speaking, dialogue, mouth movement, subtitles, watermark, CGI" in negativePrompt.`;
+   - Explicitly include "10-second video, no dialogue, no talking, no speech, natural ambient sound only" in the promptText and reinforce "talking, speaking, dialogue, mouth movement, subtitles, watermark, CGI" in negativePrompt.
+4. [TikTok Caption & Hashtags]:
+   - Write a short, punchy, natural Indonesian TikTok affiliate caption (1-2 sentences, conversational, with a subtle Keranjang Kuning CTA) in "shortCaption".
+   - Provide EXACTLY 5 relevant TikTok hashtags (starting with #, tailored to the specific product and Indonesian TikTok audience) in "hashtags".`;
 
     const userPrompt = `Analisis foto produk ini dan buat pilihan prompt realistis sesuai brief berikut:
 
@@ -128,6 +131,11 @@ PERINTAH OUTPUT: JANGAN GENERATE FOTO ATAU VIDEO. HANYA BUAT TEKS MASTER PROMPT 
                 "keySellingPoints",
               ],
             },
+            shortCaption: { type: Type.STRING },
+            hashtags: {
+              type: Type.ARRAY,
+              items: { type: Type.STRING },
+            },
             imagePrompts: {
               type: Type.ARRAY,
               items: promptOptionSchema,
@@ -137,7 +145,13 @@ PERINTAH OUTPUT: JANGAN GENERATE FOTO ATAU VIDEO. HANYA BUAT TEKS MASTER PROMPT 
               items: promptOptionSchema,
             },
           },
-          required: ["productAnalysis", "imagePrompts", "video10sPrompts"],
+          required: [
+            "productAnalysis",
+            "shortCaption",
+            "hashtags",
+            "imagePrompts",
+            "video10sPrompts",
+          ],
         },
       },
     });

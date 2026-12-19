@@ -611,6 +611,51 @@ export default function HomePage() {
             videoPromptState={videoPromptState}
           />
 
+          {agentResult && (
+            <div className="rounded-2xl border border-zinc-800/90 bg-zinc-950/70 p-4 shadow-xl">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                  Caption Singkat & 5 Hashtag TikTok
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    copyText(
+                      "caption-hashtags",
+                      `${agentResult.shortCaption}\n\n${agentResult.hashtags.slice(0, 5).join(" ")}`
+                    )
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-800 px-2.5 py-1 text-xs font-medium text-zinc-200 hover:bg-zinc-700"
+                >
+                  {copiedId === "caption-hashtags" ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-emerald-400" />
+                      Tersalin
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" />
+                      Salin Caption & Hashtag
+                    </>
+                  )}
+                </button>
+              </div>
+              <p className="text-xs leading-relaxed text-zinc-200">
+                {agentResult.shortCaption}
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
+                {agentResult.hashtags.slice(0, 5).map((tag, idx) => (
+                  <span
+                    key={idx}
+                    className="rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300"
+                  >
+                    {tag.startsWith("#") ? tag : `#${tag}`}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div className="rounded-2xl border border-zinc-800/90 bg-zinc-950/70 shadow-xl">
             <div className="flex flex-wrap border-b border-zinc-800 px-3 pt-2">
               <button

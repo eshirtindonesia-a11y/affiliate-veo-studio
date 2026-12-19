@@ -33,6 +33,8 @@ export interface PromptOption {
 
 export interface AgentResult {
   productAnalysis: ProductAnalysis;
+  shortCaption: string;
+  hashtags: string[];
   imagePrompts: PromptOption[];
   video10sPrompts: PromptOption[];
 }
